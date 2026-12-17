@@ -874,6 +874,7 @@
         async function recordPageView() {
             try {
                 if (!supabaseClient) return;
+                if (localStorage.getItem('fc_owner') === '1') return; // aparelho do lojista não conta
                 if (sessionStorage.getItem('fc_view_counted')) return;
                 sessionStorage.setItem('fc_view_counted', '1');
                 await supabaseClient.rpc('record_page_view');
@@ -954,6 +955,27 @@
                     <button type="submit" class="w-full bg-gray-800 text-white py-2 rounded-lg font-semibold text-xs hover:bg-black transition">Trocar senha</button>
                 </form>`;
             window._counterPw = pw;
+            localStorage.setItem('fc_owner', '1'); // quem desbloqueia com a senha é o lojista: este aparelho deixa de contar
+            const ownerNote = document.createElement('div');
+            ownerNote.className = 'border-t pt-3 space-y-2';
+            ownerNote.innerHTML = `
+                <p class="text-xs text-gray-600">Este aparelho está marcado como <strong>do lojista</strong> e não entra na contagem. Marque o mesmo nos teus outros aparelhos (celular, outro navegador) abrindo o contador e digitando a senha uma vez.</p>
+                <button type="button" onclick="toggleOwnerDevice()" id="owner-toggle" class="w-full bg-gray-100 text-gray-700 py-2 rounded-lg font-semibold text-xs hover:bg-gray-200 transition">Voltar a contar este aparelho</button>`;
+            body.appendChild(ownerNote);
+        }
+
+        window.toggleOwnerDevice = function() {
+            const isOwner = localStorage.getItem('fc_owner') === '1';
+            if (isOwner) {
+                localStorage.removeItem('fc_owner');
+                sessionStorage.removeItem('fc_view_counted');
+                alert('Este aparelho voltou a contar como visita.');
+            } else {
+                localStorage.setItem('fc_owner', '1');
+                alert('Este aparelho não conta mais como visita.');
+            }
+            const btn = document.getElementById('owner-toggle');
+            if (btn) btn.textContent = localStorage.getItem('fc_owner') === '1' ? 'Voltar a contar este aparelho' : 'Não contar este aparelho';
         }
 
         window.handleChangeCounterPassword = async function(e) {
