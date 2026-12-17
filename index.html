@@ -4,11 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forte Cultural | Camisetas e Cia.</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <meta name="description" content="Camisetas, moletons, pôsteres e canecas com estampas exclusivas da Forte Cultural. Arte, filosofia e expressão para vestir o que você pensa.">
+    <meta property="og:title" content="Forte Cultural | Camisetas e Cia.">
+    <meta property="og:description" content="Estampas exclusivas: camisetas, moletons, pôsteres e canecas. Vista o que pensa.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://edisilva64.github.io/loja-forte-cultural/hero-caminhos.jpg">
+    <link rel="icon" href="https://tpnxfwhuznebdwlvmixs.supabase.co/storage/v1/object/public/product-images/logo_1794164785573_Logo%20Forte%20Cultural.png">
+    <link rel="preconnect" href="https://tpnxfwhuznebdwlvmixs.supabase.co">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="hero-caminhos.jpg" fetchpriority="high">
+    <script defer src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <!-- SDK do Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #F8F9FA; color: #111113; }
         .font-display { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -33,16 +43,15 @@
             
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
                 <a href="#produtos" class="hover:text-white transition">Coleções</a>
-                <button onclick="openAdmin()" class="hover:text-[#A5C4D4] transition flex items-center gap-1">
-                    <i data-lucide="lock" class="w-4 h-4"></i> Área Restrita
-                </button>
+                <a href="https://umapenca.com/fortecultural/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Loja na Uma Penca</a>
+                <a href="https://fortecultural.wordpress.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Blog</a>
             </nav>
 
             <div class="flex items-center space-x-4">
-                <button onclick="toggleCart()" class="relative p-2 rounded-full hover:bg-white/10 transition flex items-center gap-2 text-sm">
-                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                    <span id="cart-count" class="bg-[#2C4A5E] text-white text-xs px-2 py-0.5 rounded-full font-bold">0</span>
-                </button>
+                <a href="https://www.instagram.com/forte_cultural/" target="_blank" rel="noopener noreferrer" class="relative p-2 rounded-full hover:bg-white/10 transition flex items-center gap-2 text-sm" aria-label="Instagram da Forte Cultural">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">@forte_cultural</span>
+                </a>
             </div>
         </div>
     </header>
@@ -65,9 +74,9 @@
                         <a href="#produtos" class="bg-white text-[#2C4A5E] font-display px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition shadow-lg flex items-center gap-2">
                             Ver Coleção <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        <button onclick="openAdmin()" class="bg-white/10 border border-white/20 text-white font-display px-8 py-4 rounded-xl font-semibold hover:bg-white/20 transition backdrop-blur flex items-center gap-2">
-                            <i data-lucide="shield-check" class="w-4 h-4"></i> Login Admin
-                        </button>
+                        <a href="https://umapenca.com/fortecultural/camiseta/camiseta-classica-de-algodao-caminhos-da-cidade-arte-cores-e-liberdade-476451.html" target="_blank" rel="noopener noreferrer" class="bg-white/10 border border-white/20 text-white font-display px-8 py-4 rounded-xl font-semibold hover:bg-white/20 transition backdrop-blur flex items-center gap-2">
+                            <i data-lucide="shirt" class="w-4 h-4"></i> Camiseta Caminhos da Cidade
+                        </a>
                     </div>
                 </div>
 
@@ -75,7 +84,7 @@
                     <a href="#produtos" class="block group">
                         <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#1e3443] p-4 transition duration-300 group-hover:scale-[1.02] group-hover:border-white/30">
                             <div class="aspect-[4/5] rounded-xl overflow-hidden relative bg-black/40 flex items-center justify-center">
-                                <img id="hero-display-img" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=800" alt="Mockup Destaque" class="w-full h-full object-cover hero-fade">
+                                <img id="hero-display-img" src="hero-caminhos.jpg" alt="Camiseta Caminhos da Cidade — Forte Cultural" width="900" height="1125" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-fade">
                                 <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                                     <span class="bg-white/90 text-[#2C4A5E] text-xs font-bold px-4 py-2 rounded-full shadow">Ver Coleção</span>
                                 </div>
@@ -97,7 +106,7 @@
             <div id="category-filters" class="flex flex-wrap gap-2 mt-4 md:mt-0"></div>
         </div>
 
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"><p class="col-span-full text-center text-gray-500 py-12">Carregando produtos…</p></div>
     </section>
 
     <!-- Rodapé -->
@@ -119,16 +128,41 @@
                 </p>
             </div>
             <div>
-                <h4 class="font-display text-lg font-bold mb-4 text-[#A5C4D4]">Painel Restrito</h4>
-                <button onclick="openAdmin()" class="bg-[#2C4A5E] text-white font-display px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#1e3443] transition flex items-center gap-2">
-                    <i data-lucide="lock" class="w-4 h-4"></i> Acessar Painel Supabase
-                </button>
+                <h4 class="font-display text-lg font-bold mb-4 text-[#A5C4D4]">Siga a Forte Cultural</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="https://www.instagram.com/forte_cultural/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram · @forte_cultural</a></li>
+                    <li><a href="https://www.facebook.com/edi.silva.9279" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Facebook</a></li>
+                    <li><a href="https://www.youtube.com/@edisilva64" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube · Forte Cultural</a></li>
+                    <li><a href="https://fortecultural.wordpress.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Blog Forte Cultural</a></li>
+                    <li><a href="https://umapenca.com/fortecultural/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Loja na Uma Penca</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-display text-lg font-bold mb-4 text-[#A5C4D4]">Comprar</h4>
+                <p class="text-gray-400 text-sm leading-relaxed">As compras são concluídas na Uma Penca, com pagamento seguro e entrega calculada pelo seu CEP. Clique em “Comprar” no produto para ir direto à página dele.</p>
+                <div class="mt-6 flex items-center gap-4 text-xs text-gray-500">
+                    <button onclick="openCounter()" class="hover:text-gray-300 transition flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Acessos</button>
+                    <button onclick="openAdmin()" class="hover:text-gray-300 transition">Área do lojista</button>
+                </div>
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-500">
             © 2026 Forte Cultural Camisetas e Cia. Todos os direitos reservados.
         </div>
     </footer>
+
+    <!-- MODAL DO CONTADOR DE ACESSOS -->
+    <div id="counter-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-display text-xl font-bold text-gray-900">🔒 Contador de acessos</h3>
+                <button onclick="closeCounter()"><i data-lucide="x" class="w-6 h-6 text-gray-400"></i></button>
+            </div>
+            <div id="counter-body" class="text-sm text-gray-700 space-y-4">
+                <p class="text-gray-500">Carregando…</p>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL DE LOGIN -->
     <div id="login-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -305,10 +339,12 @@
         let editingImagesCache = [];
         let selectedFilesGlobal = [];
         
+        const HERO_CAMINHOS = "hero-caminhos.jpg";
         let heroImagesList = [
-            "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=800",
-            "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&q=80&w=800",
-            "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&q=80&w=800"
+            HERO_CAMINHOS,
+            "https://tpnxfwhuznebdwlvmixs.supabase.co/storage/v1/object/public/product-images/hero_1794350663704_Moletom_Cuba_Libre.webp",
+            "https://tpnxfwhuznebdwlvmixs.supabase.co/storage/v1/object/public/product-images/hero_1794350664163_Poster_Decorativo.webp",
+            "https://tpnxfwhuznebdwlvmixs.supabase.co/storage/v1/object/public/product-images/hero_1794350664681_Momento_de_Cafe_na_Cozinha.webp"
         ];
         let currentHeroIndex = 0;
 
@@ -323,6 +359,7 @@
             await initApp();
             await loadStoreSettings();
             startHeroCarousel();
+            recordPageView();
         });
 
         function startHeroCarousel() {
@@ -398,10 +435,31 @@
             }
         }
 
+        function formatPrice(v) {
+            return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function cleanName(name) {
+            const words = String(name || '').replace(/\s+/g, ' ').trim().split(' ');
+            const out = [];
+            for (const w of words) {
+                if (out.length && out[out.length - 1].toLowerCase() === w.toLowerCase()) continue;
+                out.push(w);
+            }
+            return out.join(' ');
+        }
+
         function renderProducts(filter) {
             const grid = document.getElementById('product-grid');
             if(!grid) return;
-            const list = filter === 'all' ? products : products.filter(p => String(p.category_id) === String(filter));
+            const seen = new Set();
+            const deduped = products.filter(p => {
+                const key = cleanName(p.name).toLowerCase();
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+            const list = filter === 'all' ? deduped : deduped.filter(p => String(p.category_id) === String(filter));
             
             if (list.length === 0) {
                 grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-12">Nenhum produto encontrado nesta categoria.</p>`;
@@ -409,7 +467,7 @@
             }
 
             grid.innerHTML = list.map((p, index) => {
-                let imagesList = ['https://images.unsplash.com/photo-1521572267360-ee0c2909d518'];
+                let imagesList = [HERO_CAMINHOS];
                 if (p.images) {
                     if (Array.isArray(p.images) && p.images.length > 0) {
                         imagesList = p.images;
@@ -426,7 +484,7 @@
                     <div class="bg-white rounded-2xl overflow-hidden shadow border p-4 space-y-3 flex flex-col justify-between" id="${cardId}">
                         <div>
                             <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 mb-3 relative group">
-                                <img id="${cardId}-img" src="${imagesList[0]}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <img id="${cardId}-img" src="${imagesList[0]}" alt="${cleanName(p.name)}" width="800" height="800" ${index < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                                 
                                 ${imagesList.length > 1 ? `
                                     <div class="absolute inset-x-2 top-1/2 -translate-y-1/2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition z-10">
@@ -438,12 +496,12 @@
                                     </span>
                                 ` : ''}
                             </div>
-                            <h3 class="font-display font-bold text-lg text-gray-900">${p.name}</h3>
+                            <h3 class="font-display font-bold text-lg text-gray-900">${cleanName(p.name)}</h3>
                             ${p.sizes ? `<p class="text-xs text-gray-600 mt-1"><strong>Tamanhos:</strong> ${p.sizes}</p>` : ''}
                             ${p.colors ? `<p class="text-xs text-gray-600"><strong>Cores:</strong> ${p.colors}</p>` : ''}
                         </div>
                         <div class="flex items-center justify-between pt-2 border-t mt-2">
-                            <span class="font-bold text-gray-900 text-base">R$ ${Number(p.price).toFixed(2)}</span>
+                            <span class="font-bold text-gray-900 text-base">${formatPrice(p.price)}</span>
                             <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#2C4A5E] text-white text-xs font-semibold rounded-lg hover:bg-[#1e3443] transition text-center">Comprar</a>
                         </div>
                     </div>
@@ -746,9 +804,9 @@
                     }
                 }
                 if (data.hero_images && Array.isArray(data.hero_images) && data.hero_images.length > 0) {
-                    heroImagesList = data.hero_images;
+                    heroImagesList = [HERO_CAMINHOS, ...data.hero_images.filter(u => u !== HERO_CAMINHOS)];
                 } else if (data.hero_url) {
-                    heroImagesList = [data.hero_url];
+                    heroImagesList = [HERO_CAMINHOS, data.hero_url];
                 }
 
                 if (data.hero_title) {
@@ -812,6 +870,101 @@
             const d = document.getElementById('cart-drawer');
             if(d) d.classList.toggle('hidden'); 
         }
+        // ===== Contador de acessos (protegido por senha no servidor) =====
+        async function recordPageView() {
+            try {
+                if (!supabaseClient) return;
+                if (sessionStorage.getItem('fc_view_counted')) return;
+                sessionStorage.setItem('fc_view_counted', '1');
+                await supabaseClient.rpc('record_page_view');
+            } catch (e) { /* contador nunca quebra a loja */ }
+        }
+
+        window.openCounter = async function() {
+            const m = document.getElementById('counter-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            const body = document.getElementById('counter-body');
+            if (!supabaseClient) { body.innerHTML = '<p>Contador indisponível no momento.</p>'; return; }
+            body.innerHTML = '<p class="text-gray-500">Verificando…</p>';
+            const { data, error } = await supabaseClient.rpc('counter_needs_setup');
+            if (error) { body.innerHTML = '<p>Contador ainda não configurado no servidor.</p>'; return; }
+            if (data === true) {
+                body.innerHTML = `
+                    <p>Primeiro acesso: crie a senha do contador (mínimo 6 caracteres). Só quem tiver a senha vê os números.</p>
+                    <form onsubmit="handleSetCounterPassword(event)" class="space-y-3">
+                        <input type="password" id="counter-new-password" required minlength="6" placeholder="Nova senha" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        <button type="submit" class="w-full bg-[#2C4A5E] text-white py-2.5 rounded-lg font-semibold text-sm hover:bg-[#1e3443] transition">Criar senha e ver acessos</button>
+                    </form>`;
+            } else {
+                body.innerHTML = `
+                    <p>Digite a senha para ver os números de acesso.</p>
+                    <form onsubmit="handleCounterLogin(event)" class="space-y-3">
+                        <input type="password" id="counter-password" required placeholder="Senha" class="w-full px-3 py-2 border rounded-lg text-sm">
+                        <button type="submit" class="w-full bg-[#2C4A5E] text-white py-2.5 rounded-lg font-semibold text-sm hover:bg-[#1e3443] transition">Ver acessos</button>
+                    </form>
+                    <p id="counter-error" class="text-red-600 text-xs hidden">Senha incorreta.</p>`;
+            }
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        window.closeCounter = function() {
+            const m = document.getElementById('counter-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        window.handleSetCounterPassword = async function(e) {
+            e.preventDefault();
+            const pw = document.getElementById('counter-new-password').value;
+            const { error } = await supabaseClient.rpc('set_page_password', { p_new: pw, p_current: null });
+            if (error) { alert('Erro ao criar a senha: ' + error.message); return; }
+            await showCounterStats(pw);
+        }
+
+        window.handleCounterLogin = async function(e) {
+            e.preventDefault();
+            const pw = document.getElementById('counter-password').value;
+            await showCounterStats(pw);
+        }
+
+        async function showCounterStats(pw) {
+            const body = document.getElementById('counter-body');
+            const { data, error } = await supabaseClient.rpc('get_page_stats', { p_password: pw });
+            if (error || !data) {
+                const err = document.getElementById('counter-error');
+                if (err) err.classList.remove('hidden');
+                else body.innerHTML = '<p class="text-red-600">Senha incorreta.</p>';
+                return;
+            }
+            const max = Math.max(1, ...(data.last7 || []).map(d => d.count));
+            const bars = (data.last7 || []).map(d => `
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="w-16 text-gray-500">${d.date}</span>
+                    <div class="flex-1 bg-gray-100 rounded h-4"><div class="bg-[#2C4A5E] h-4 rounded" style="width:${Math.round(d.count / max * 100)}%"></div></div>
+                    <span class="w-8 text-right font-semibold">${d.count}</span>
+                </div>`).join('');
+            body.innerHTML = `
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-gray-50 border rounded-xl p-3"><span class="block text-2xl font-bold text-gray-900">${data.total}</span><span class="text-xs text-gray-500">acessos no total</span></div>
+                    <div class="bg-gray-50 border rounded-xl p-3"><span class="block text-2xl font-bold text-gray-900">${data.today}</span><span class="text-xs text-gray-500">acessos hoje</span></div>
+                </div>
+                <div class="space-y-1"><p class="text-xs font-semibold text-gray-600">Últimos 7 dias</p>${bars}</div>
+                <form onsubmit="handleChangeCounterPassword(event)" class="border-t pt-3 space-y-2">
+                    <p class="text-xs font-semibold text-gray-600">Trocar a senha</p>
+                    <input type="password" id="counter-change-password" required minlength="6" placeholder="Nova senha" class="w-full px-3 py-2 border rounded-lg text-sm">
+                    <button type="submit" class="w-full bg-gray-800 text-white py-2 rounded-lg font-semibold text-xs hover:bg-black transition">Trocar senha</button>
+                </form>`;
+            window._counterPw = pw;
+        }
+
+        window.handleChangeCounterPassword = async function(e) {
+            e.preventDefault();
+            const pw = document.getElementById('counter-change-password').value;
+            const { error } = await supabaseClient.rpc('set_page_password', { p_new: pw, p_current: window._counterPw || null });
+            if (error) { alert('Erro ao trocar a senha: ' + error.message); return; }
+            alert('Senha trocada com sucesso!');
+            await showCounterStats(pw);
+        }
+
         window.renderProducts = renderProducts;
     </script>
 </body>
